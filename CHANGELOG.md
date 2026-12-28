@@ -7,6 +7,10 @@ this repository.
 
 ## [Unreleased]
 
+### Added
+
+- `send` subcommand that previews a chat message or reply, and posts it once with `--post`
+
 ## [v0.2.3] - 2026-04-02
 
 ### Added

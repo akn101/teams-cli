@@ -184,6 +184,7 @@ func usageText(program string) string {
 	return fmt.Sprintf(`Usage:
   %s [options]
   %s doctor [options]
+  %s send --help
 
 Options:
   -h, --help                  Show this help text
@@ -201,5 +202,5 @@ Examples:
   %s --msg 20
   %s --token-dir ~/.config/fossteams --debug
   %s doctor --token-dir ~/.config/fossteams
-`, program, program, defaultLiveMessageRefreshInterval, defaultLiveConversationRefreshInterval, program, program, program)
+`, program, program, program, defaultLiveMessageRefreshInterval, defaultLiveConversationRefreshInterval, program, program, program)
 }

@@ -6,7 +6,7 @@ A Command Line Interface (or TUI) to interact with Microsoft Teams that uses the
 
 Upstream `fossteams/teams-cli` has been archived and is read-only. This fork is the active maintenance branch for the codebase, and new work should target this repository.
 
-This project is still WIP and will be updated with more features. The goal is to have a CLI / TUI replacement for the Microsoft Teams desktop client. Today the client is primarily read-only (browsing conversations and reading recent messages).
+This project is still WIP and will be updated with more features. The goal is to have a CLI / TUI replacement for the Microsoft Teams desktop client. Today the client is primarily for reading (browsing conversations and recent messages); `send` can post a message from the command line.
 
 ## Documentation
 
@@ -61,6 +61,23 @@ If you have issues logging in or starting the app, run the built-in doctor to te
 ```bash
 go run ./ doctor
 ```
+
+### Sending a Message
+`send` posts a plain-text message to an existing chat. Without `--post` it only
+prints the target and the exact message, and nothing is sent:
+```bash
+go run ./ send --to "<conversation id>" --body-file message.txt
+```
+
+To reply to a message, add `--reply-to`. To send, add `--post` and pass the
+`Newest` id from the preview as `--expect-last`:
+```bash
+go run ./ send --to "<conversation id>" --body-file message.txt \
+  --reply-to "<message id>" --expect-last "<newest message id>" --post
+```
+
+- It refuses to send if someone has posted since the preview, or if the same text is among the recent messages it loads (up to 200).
+- It tries once and never retries. If the result is reported as unclear, check the chat before running it again.
 
 ## Support
 
