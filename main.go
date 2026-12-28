@@ -15,6 +15,14 @@ import (
 
 func main() {
 	program := filepath.Base(os.Args[0])
+	// send has its own flags, so it is handled before the shared options.
+	if len(os.Args) > 1 && os.Args[1] == "send" {
+		if err := runSend(os.Stdout, os.Args[2:]); err != nil {
+			fmt.Fprintf(os.Stderr, "send: %v\n", err)
+			os.Exit(1)
+		}
+		return
+	}
 	options, err := parseAppOptions(os.Args[1:])
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "%s\nerror: %v\n", usageText(program), err)
